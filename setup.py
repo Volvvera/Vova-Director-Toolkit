@@ -50,13 +50,8 @@ def install(home, codex, variant, binary, apply, libtv=False):
     with tempfile.TemporaryDirectory() as temp:
         stage = Path(temp)
         folders = sorted((ROOT / "skills").glob("vova-*"))
-        if len(folders) != 7:
+        if len(folders) != 8 or ROOT / "skills" / "vova-libtv" not in folders:
             raise SystemExit("Incomplete Vova toolkit.")
-        if libtv:
-            unpack("libtv-cli-skill.zip", stage / "libtv-cli")
-            unpack("libtv-" + variant + ".zip", stage / "bin")
-            source, = (stage / "bin").rglob(binary)
-            folders.append(stage / "libtv-cli")
         for folder in folders:
             if not (folder / "SKILL.md").is_file():
                 raise SystemExit("Missing SKILL.md: " + folder.name)
@@ -71,16 +66,31 @@ def install(home, codex, variant, binary, apply, libtv=False):
                 print("Ready:", dest.name)
         if not libtv:
             return
-        if exe.exists() or exe.is_symlink():
-            print("PRESERVED existing CLI. Check --version before use.")
-        elif apply:
-            exe.parent.mkdir(parents=True, exist_ok=True)
-            with source.open("rb") as src, exe.open("xb") as dst:
-                shutil.copyfileobj(src, dst)
-            exe.chmod(0o755)
-            print("Installed LibTV CLI 1.2.2")
-        else:
-            print("Ready: LibTV CLI 1.2.2")
+        official = skills / "libtv-cli"
+        if not apply:
+            print("Official skill:", "present" if (official / "SKILL.md").is_file() else "missing")
+            print("CLI:", "present" if exe.is_file() or shutil.which("libtv") else "missing")
+            return
+        try:
+            if not official.exists() and not official.is_symlink():
+                unpack("libtv-cli-skill.zip", stage / "libtv-cli")
+                if not (stage / "libtv-cli" / "SKILL.md").is_file():
+                    raise SystemExit("Invalid LibTV skill archive.")
+                shutil.copytree(stage / "libtv-cli", official)
+                print("Installed official libtv-cli skill")
+            if exe.exists() or exe.is_symlink() or shutil.which("libtv"):
+                print("PRESERVED existing CLI. Check --version before use.")
+                return
+            unpack("libtv-" + variant + ".zip", stage / "bin")
+            source, = (stage / "bin").rglob(binary)
+        except (OSError, zipfile.BadZipFile) as error:
+            raise SystemExit("LibTV setup failed. Vova skills remain available. "
+                             "Check vendor access or use manual handoff: " + type(error).__name__)
+        exe.parent.mkdir(parents=True, exist_ok=True)
+        with source.open("rb") as src, exe.open("xb") as dst:
+            shutil.copyfileobj(src, dst)
+        exe.chmod(0o755)
+        print("Installed LibTV CLI 1.2.2")
 
 
 if __name__ == "__main__":
@@ -90,4 +100,4 @@ if __name__ == "__main__":
     options = parser.parse_args()
     home = Path.home()
     install(home, Path(os.environ.get("CODEX_HOME") or home / ".codex"), *target(), options.install, options.libtv)
-    print("Restart Codex. See README.md for login." if options.install else "Check only. No installation performed.")
+    print("Restart Codex. See README.md for LibTV setup." if options.install else "Check only. No installation performed.")

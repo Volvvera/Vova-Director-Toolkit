@@ -1,5 +1,7 @@
 # LibTV execution on Windows and macOS
 
+Start with the bundled [Vova LibTV Connector](../../vova-libtv/SKILL.md) for local checks and optional setup. Continue below only for authorized platform work.
+
 Read the installed sibling libtv-cli/SKILL.md and relevant node and command guides. With explicit consent, run setup.py --install --libtv from the extracted toolkit using Python 3.9+ to fetch the missing tools from the vendor. Otherwise offer [manual handoff](handoff.md). Use current CLI help and account schema. Never improvise endpoints or reuse unknown credentials.
 
 On macOS use `tv="$HOME/.libtv/libtv"` then `"$tv" --version` and `"$tv" account info`. For the PowerShell examples below use `"$tv"` in place of `& $tv`, quote variable values and pass settings as separate arguments. Never run PowerShell syntax in zsh.

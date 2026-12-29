@@ -1,4 +1,4 @@
-# Vova Director Toolkit · Vova 导演台
+# Vova Director Toolkit · Vova 导演台 v1.2
 
 一套给视频创作者用的 AI 导演工具，适用于 Windows 和 Mac 上的 Codex 桌面客户端。
 
@@ -36,11 +36,23 @@
 
 ## 第一次使用
 
-1. [下载 Vova 导演台](https://github.com/Volvvera/Vova-Director-Toolkit/releases/latest/download/Vova-Director-Toolkit-v1.1.zip)，解压后用 Codex 桌面客户端打开这个文件夹。
-2. 对 Codex 说：“帮我安装 Vova 导演台的七个岗位。已有的请保留，先不安装 LibTV。”
+1. [下载 Vova 导演台 v1.2](https://github.com/Volvvera/Vova-Director-Toolkit/releases/download/v1.2/Vova-Director-Toolkit-v1.2.zip)，解压后用 Codex 桌面客户端打开这个文件夹。
+2. 对 Codex 说：“帮我安装七个创作岗位和 Vova 的 LibTV 接入助手。保留已有内容，先不下载第三方工具。”
 3. 重新打开 Codex，在你的项目里输入 `$vova-director`，接着说你想做什么。
 
-写文案、拆分镜、整理提示词都不需要 LibTV。想直接生成素材时，再让 Codex 帮你安装 LibTV，用自己的账号登录。生成前先确认费用。若当前客户端不能自动创建岗位对话，可以手动新建对话，把总导演整理好的任务发过去。
+从 v1.1 升级时，打开新版文件夹，告诉 Codex：“帮我补装缺少的岗位和接入助手。旧版有我自己的改动，先比较给我看，不要覆盖。”如果不能自动创建岗位对话，可以手动新建对话，把总导演整理好的任务发过去。
+
+## 想用 LibTV 生成视频？
+
+**包里有 Vova 自编的 LibTV 接入助手，不含 LibTV 官方程序和官方 Skill。** 写文案、拆分镜、整理提示词不需要它们。
+
+在解压后的文件夹里打开 Codex，按需说一句：
+
+- **检查准备情况：** “$vova-libtv 帮我看看这台电脑还缺什么，只检查，不登录、不生成。”
+- **从官方安装：** “$vova-libtv 请从 LibTV 官方下载并安装缺少的工具，保留已经装好的。登录我自己来。”
+- **暂时连不上：** “帮我整理好图片和对应的提示词，我自己接手。不要重复提交。”
+
+官方工具需要联网下载。请用自己的账号登录，不要把授权码发到聊天里。生成前先确认费用。[LibTV 官网](https://www.libtv.com/)
 
 ## 使用许可
 
