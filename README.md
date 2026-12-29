@@ -1,4 +1,4 @@
-# Vova Director Toolkit · Vova 导演台 v1.2
+# Vova Director Toolkit · Vova 导演台 v1.2.1
 
 一套给视频创作者用的 AI 导演工具，适用于 Windows 和 Mac 上的 Codex 桌面客户端。
 
@@ -36,20 +36,26 @@
 
 ## 第一次使用
 
-1. [下载 Vova 导演台 v1.2](https://github.com/Volvvera/Vova-Director-Toolkit/releases/download/v1.2/Vova-Director-Toolkit-v1.2.zip)，解压后用 Codex 桌面客户端打开这个文件夹。
+1. [下载 Vova 导演台 v1.2.1](https://github.com/Volvvera/Vova-Director-Toolkit/releases/download/v1.2.1/Vova-Director-Toolkit-v1.2.1.zip)，解压后用 Codex 桌面客户端打开这个文件夹。
 2. 对 Codex 说：“帮我安装七个创作岗位和 Vova 的 LibTV 接入助手。保留已有内容，先不下载第三方工具。”
 3. 重新打开 Codex，在你的项目里输入 `$vova-director`，接着说你想做什么。
 
-从 v1.1 升级时，打开新版文件夹，告诉 Codex：“帮我补装缺少的岗位和接入助手。旧版有我自己的改动，先比较给我看，不要覆盖。”如果不能自动创建岗位对话，可以手动新建对话，把总导演整理好的任务发过去。
+从旧版升级时，打开新版文件夹，告诉 Codex：“帮我比较新旧版本，先备份，再经我确认更新导演台和接入助手。不要覆盖我自己的改动。”如果不能自动创建岗位对话，可以手动新建对话，把总导演整理好的任务发过去。
 
 ## 想用 LibTV 生成视频？
 
 **包里有 Vova 自编的 LibTV 接入助手，不含 LibTV 官方程序和官方 Skill。** 写文案、拆分镜、整理提示词不需要它们。
 
-在解压后的文件夹里打开 Codex，按需说一句：
+**Windows 和 Mac 都可以把下面这段话直接发给 Codex：**
+
+> 请按照 https://github.com/liblib-ai/marketplace 的官方说明，帮我安装 LibTV 的 Codex MCP 插件 libtv@libtv。先检查是否已经装好，不重复安装，不删除已有配置。装好后告诉我在哪里登录，我用自己的账号授权。只检查连接，不生成素材，不消耗积分。
+
+装好后，重新加载插件或新建一个 Codex 任务，在 MCP 连接管理里找到 `libtv`，用自己的账号授权。已经连上 MCP 就不需要另外安装 CLI。[查看官方安装说明](https://github.com/liblib-ai/marketplace#安装)
+
+其他情况：
 
 - **检查准备情况：** “$vova-libtv 帮我看看这台电脑还缺什么，只检查，不登录、不生成。”
-- **从官方安装：** “$vova-libtv 请从 LibTV 官方下载并安装缺少的工具，保留已经装好的。登录我自己来。”
+- **确实需要备用 CLI 时：** “$vova-libtv 请从官方安装 LibTV CLI 和配套 Skill，保留已有工具。”
 - **暂时连不上：** “帮我整理好图片和对应的提示词，我自己接手。不要重复提交。”
 
 官方工具需要联网下载。请用自己的账号登录，不要把授权码发到聊天里。生成前先确认费用。[LibTV 官网](https://www.libtv.com/)

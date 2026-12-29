@@ -1,5 +1,7 @@
 # Video selection
 
+For the official LibTV MCP route, use search_models and get_model instead of CLI commands and the Python CLI preflight below. Confirm equivalent live input constraints and all approval gates. Do not require a local CLI when MCP is connected.
+
 Use libtv model search --type video without keywords, then libtv model <key> for each relevant entry. Mark cached or incomplete results. Show the complete catalog only when requested. Otherwise surface pending choices and material differences. Do not repeat confirmed selections.
 
 Inspect mode-specific settings, advanced settings, properties, rules, input counts and resolution enums. Check duration limits and increments, reference time charges, audio defaults, aspect ratio and likeness restrictions. A public listing does not establish account access.

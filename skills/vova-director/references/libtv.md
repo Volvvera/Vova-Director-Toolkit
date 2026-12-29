@@ -1,6 +1,8 @@
 # LibTV execution on Windows and macOS
 
-Start with the bundled [Vova LibTV Connector](../../vova-libtv/SKILL.md) for local checks and optional setup. Continue below only for authorized platform work.
+Start with the bundled [Vova LibTV Connector](../../vova-libtv/SKILL.md). Prefer the official Codex MCP plugin when connected. Use its live model and task tools, not the CLI steps below. A missing CLI does not block MCP. Never submit the same job through both routes.
+
+## Optional CLI route only
 
 Read the installed sibling libtv-cli/SKILL.md and relevant node and command guides. With explicit consent, run setup.py --install --libtv from the extracted toolkit using Python 3.9+ to fetch the missing tools from the vendor. Otherwise offer [manual handoff](handoff.md). Use current CLI help and account schema. Never improvise endpoints or reuse unknown credentials.
 
