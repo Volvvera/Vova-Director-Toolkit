@@ -1,0 +1,4 @@
+interface:
+  display_name: "Vova Director Toolkit"
+  short_description: "Plan shots, review keyframes and coordinate video production"
+  default_prompt: "Use $vova-director to turn my narration into a storyboard. Return only the table."
